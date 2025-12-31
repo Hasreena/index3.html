@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Naresh!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #fceabb, #f8b500);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-top: 50px;
+            color: #ff4d6d;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff69b4;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff69b4; }
+            to { text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff69b4; }
+        }
+
+        p {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .icecream {
+            position: absolute;
+            font-size: 40px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .bouncing-icecream {
+            display: inline-block;
+            font-size: 60px;
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍦 Happy New Year, Naresh! 🍦</h1>
+    <p>From Hasreena ❤️</p>
+    <p>Wishing you a year as sweet as ice cream! 🍨</p>
+
+    <div class="bouncing-icecream">🍦🍨🍧</div>
+
+    <script>
+        const iceCreams = ["🍦","🍨","🍧"];
+
+        function createIceCream() {
+            const ice = document.createElement('div');
+            ice.classList.add('icecream');
+            ice.innerText = iceCreams[Math.floor(Math.random() * iceCreams.length)];
+            ice.style.left = Math.random() * window.innerWidth + 'px';
+            ice.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            ice.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            ice.style.opacity = Math.random() * 0.8 + 0.3;
+            document.body.appendChild(ice);
+
+            // Remove ice cream after it falls
+            setTimeout(() => ice.remove(), (parseFloat(ice.style.animationDuration) * 1000));
+        }
+
+        // Automatically generate falling ice creams
+        for(let i = 0; i < 50; i++) {
+            setTimeout(createIceCream, i * 200);
+        }
+
+        // Add ice creams on click
+        document.body.addEventListener('click', () => {
+            for(let i = 0; i < 5; i++) {
+                createIceCream();
+            }
+        });
+    </script>
+
+</body>
+</html>
